@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#245747" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Gateway" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Gateway Adventist Center — Church Community Hub</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile top header -->
+    <header class="mobile-header">
+      <button id="mobile-menu-btn" class="icon-btn" aria-label="Open navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="mobile-brand">
+        <span class="brand-mark-sm">✦</span>
+        <span id="mobile-brand-text">Gateway West</span>
+      </div>
+      <div id="mobile-user-pill" class="avatar-chip-sm">GV</div>
+    </header>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Primary Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-emblem">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M7 8h10"/>
+            <path d="M4 21h16"/>
+            <path d="M6 21V12l6-4 6 4v9"/>
+          </svg>
+        </div>
+        <div style="min-width:0;flex:1;">
+          <div class="brand-title">Gateway Adventist Center</div>
+          <div id="sidebar-cong-sub" class="brand-sub">Gateway West Congregation</div>
+        </div>
+      </div>
+
+      <!-- Language & Congregation Switcher -->
+      <div class="congregation-switcher">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.45rem;gap:0.35rem;">
+          <div class="nav-group-label" data-i18n="congregation_label" style="padding:0;">CONGREGATION</div>
+          <div style="display:flex;align-items:center;gap:0.3rem;">
+            <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" title="Switch Light / Warm Evening Mode" aria-label="Toggle Light / Evening Mode">
+              <svg id="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg id="theme-icon-sun" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+            <div class="lang-toggle" role="group" aria-label="Language">
+              <button type="button" class="lang-btn" data-lang="en">EN</button>
+              <button type="button" class="lang-btn" data-lang="zh">中文</button>
+            </div>
+          </div>
+        </div>
+        <div id="congregation-grid" class="congregation-grid" role="tablist" aria-label="Select Congregation">
+          <button type="button" class="cong-btn active" data-cong="west" data-i18n="cong_west">West</button>
+          <button type="button" class="cong-btn" data-cong="city" data-i18n="cong_city">City</button>
+          <button type="button" class="cong-btn" data-cong="east" data-i18n="cong_east">East</button>
+          <button type="button" class="cong-btn" data-cong="lighthouse" data-i18n="cong_lighthouse">Lighthouse</button>
+        </div>
+      </div>
+
+      <nav class="nav-groups" aria-label="Church Spaces">
+        <div class="nav-group-label" data-i18n="spaces_label">CHURCH SPACES</div>
+
+        <button class="nav-item hidden" data-place="overview">
+          <span class="nav-icon nav-icon-overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </span>
+          <span class="nav-text">
+            <strong data-i18n="space_overview">Pastor Overview</strong>
+            <small data-i18n="space_overview_sub">All 4 Congregations Summary</small>
+          </span>
+        </button>
+
+        <button class="nav-item active" data-place="public">
+          <span class="nav-icon nav-icon-public">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
+          <span class="nav-text">
+            <strong data-i18n="space_public">Public Place</strong>
+            <small data-i18n="space_public_sub">Announcements, Calendar, Prayers & Photos</small>
+          </span>
+        </button>
+
+        <button class="nav-item hidden" data-place="personal">
+          <span class="nav-icon nav-icon-personal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span class="nav-text">
+            <strong data-i18n="space_personal">Personal Place</strong>
+            <small data-i18n="space_personal_sub">Prayer Journal, Devotions & Bible Study</small>
+          </span>
+        </button>
+
+        <button class="nav-item hidden" data-place="leadership">
+          <span class="nav-icon nav-icon-leadership">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span class="nav-text">
+            <strong data-i18n="space_leadership">Leadership Place</strong>
+            <small data-i18n="space_leadership_sub">Directory, Attendance, Roster & Minutes</small>
+          </span>
+        </button>
+
+        <button class="nav-item hidden" data-place="pastoral">
+          <span class="nav-icon nav-icon-pastoral">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </span>
+          <span class="nav-text">
+            <strong data-i18n="space_pastoral">Pastoral Place</strong>
+            <small data-i18n="space_pastoral_sub">Confidential Visits, Alerts & Roles</small>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="role-switcher-card">
+          <div class="role-switcher-label" data-i18n="account_label">ACCOUNT & SIGN IN</div>
+          <div id="active-user-summary" class="active-user-row"></div>
+          <div id="auth-actions" class="auth-actions"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <div id="page-root" class="page-root">
+        <div class="loading-state">Loading Gateway Adventist Center...</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <!-- Lightbox Root -->
+  <div id="lightbox-overlay" class="lightbox-overlay hidden">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close photo">&times;</button>
+    <div id="lightbox-content" class="lightbox-content"></div>
+  </div>
+
+  <!-- Toast Root -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

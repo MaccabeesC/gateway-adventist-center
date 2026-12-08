@@ -1,0 +1,17 @@
+{
+  "name": "Gateway Adventist Center",
+  "short_name": "Gateway",
+  "description": "Church Community & Ministry Hub for Gateway West, City, East, and Lighthouse congregations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#245747",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

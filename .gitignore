@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local SQLite databases & auth secrets (auto-created & seeded on first boot)
+data/.auth_secret
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# macOS / Editors
+.DS_Store
+.vscode/
+.idea/
